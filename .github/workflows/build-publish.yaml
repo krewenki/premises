@@ -40,6 +40,8 @@ jobs:
             cd -
           done
           test "$(git status --porcelain | tee /dev/stderr | wc -l)" -eq 0
+      - name: Check event code translations
+        run: go run ./tests/check-event-translations.go
       - name: Run test
         run: |
           for dir in $(go work edit -json | jq -r '.Use[] | .DiskPath'); do
